@@ -11,6 +11,8 @@ const accountLocation = (() => {
   const unavailable = new Map();
   const locations = new Map();
   let enabled = false;
+  let showPins = false;
+  let dimIran = false;
   let root;
   let observedPath;
   let timer;
@@ -66,12 +68,11 @@ const accountLocation = (() => {
 
   function getCountry(handle) {
     const record = locations.get(handle);
-    return record?.expiresAt > Date.now() ? record.country : "";
+    return record?.expiresAt > Date.now() && typeof record.country === "string" ? record.country : "";
   }
 
-  function updatePin(item) {
-    const country = getCountry(item.handle);
-    if (!country) {
+  function updatePin(item, country) {
+    if (!showPins || !country) {
       item.pin?.remove();
       item.pin = null;
       return;
@@ -93,6 +94,7 @@ const accountLocation = (() => {
     const target = root?.contains(row) && row.matches(authorSelector) ? readAuthor(row) : null;
     if (!target?.anchor) {
       previous?.pin?.remove();
+      row.removeAttribute("data-bft-sim-sefid-author");
       pins.delete(row);
       visibleRows.delete(row);
       viewport.unobserve(row);
@@ -103,7 +105,11 @@ const accountLocation = (() => {
       pins.set(row, { ...target, pin: null });
       viewport.observe(row);
     }
-    updatePin(pins.get(row));
+    const country = getCountry(target.handle);
+    // Match an explicit country from X's About data, never a region or bio.
+    const basedInIran = /^(?:iran(?:, islamic republic of| \(islamic republic of\))?|islamic republic of iran|(?:جمهوری اسلامی )?ا[یي]ران)$/i.test(country.trim());
+    row.toggleAttribute("data-bft-sim-sefid-author", dimIran && basedInIran);
+    updatePin(pins.get(row), country);
   }
 
   const viewport = new IntersectionObserver((entries) => {
@@ -230,7 +236,10 @@ const accountLocation = (() => {
     pendingRows.clear();
     viewport.disconnect();
     visibleRows.clear();
-    for (const { pin } of pins.values()) pin?.remove();
+    for (const [row, { pin }] of pins) {
+      pin?.remove();
+      row.removeAttribute("data-bft-sim-sefid-author");
+    }
     pins.clear();
     root = undefined;
   }
@@ -290,9 +299,16 @@ const accountLocation = (() => {
   observeLocations();
 
   return {
-    setEnabled(value) {
-      const next = Boolean(value);
-      if (enabled === next) return;
+    setFeatures(nextShowPins, nextDimIran) {
+      if (showPins === Boolean(nextShowPins) && dimIran === Boolean(nextDimIran)) return;
+      showPins = Boolean(nextShowPins);
+      dimIran = Boolean(nextDimIran);
+      const next = showPins || dimIran;
+      if (enabled === next) {
+        for (const row of pins.keys()) pendingRows.add(row);
+        if (pendingRows.size) schedule();
+        return;
+      }
       enabled = next;
       if (enabled) {
         if (!Number.isFinite(nextLookupAt)) nextLookupAt = 0;

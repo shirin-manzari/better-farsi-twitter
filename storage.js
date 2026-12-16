@@ -7,6 +7,7 @@ const preferences = (() => {
     hideRightColumn: true,
     vazir: true,
     accountLocation: true,
+    simSefid: true,
   };
 
   return {

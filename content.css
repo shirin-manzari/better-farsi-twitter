@@ -81,6 +81,14 @@ html[data-tidy-x-farsi-right] :is(
   white-space: nowrap;
 }
 
+html[data-bft-sim-sefid] :is(article, [role="article"][data-testid="tweet"]):has([data-bft-sim-sefid-author]) {
+  opacity: .12 !important;
+
+  &:is(:hover, :focus-within) {
+    opacity: 1 !important;
+  }
+}
+
 /* The redesigned X sidebar uses sidebar-item without a banner landmark. */
 html[data-tidy-x-farsi-classic-sidebar] :is(
   :is(header, [role="banner"]):not(main *, [role="main"] *, article *) a,

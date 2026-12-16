@@ -5,6 +5,7 @@ const preferences = (() => {
     enabled: true,
     classicSidebar: true,
     hideRightColumn: true,
+    hidePromotedPosts: true,
     vazir: true,
     accountLocation: true,
     simSefid: true,

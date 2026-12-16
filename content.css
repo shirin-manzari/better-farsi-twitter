@@ -50,6 +50,35 @@ html[data-tidy-x-farsi-right] :is(
   display: none !important;
 }
 
+/* A legacy placement wrapper must contain the whole post: ordinary media
+   players also use placementTracking inside their article. */
+html[data-bft-hide-promoted-posts] :is(main, [role="main"]) :is(
+  [data-testid="cellInnerDiv"],
+  li[data-index],
+  [id^="urt:"] > ul > li
+):has(
+  [data-testid="placementTracking"]:not(article *) :is(article, [role="article"]),
+  :is(article, [role="article"]) :is([data-ad-disclosure], [class~="group-has-[[data-ad-disclosure]]/post:hidden"]):not(article article *),
+  article:not(article *) > span :is(svg[data-icon="icon-rocket"], use[href="#icon-rocket"])
+) {
+  &[data-testid="cellInnerDiv"] {
+    display: none !important;
+  }
+
+  /* Keep a measurable row so the rebuilt timeline can close the gap. */
+  &:is(li) {
+    block-size: 1px !important;
+    min-block-size: 0 !important;
+    max-block-size: 1px !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
 :is([data-testid="User-Name"], article .x-middot-group) {
   &:has(> [data-bft-account-pin]),
   & :is(div, span):has(> [data-bft-account-pin]) {

@@ -6,6 +6,7 @@ const preferences = (() => {
     classicSidebar: true,
     hideRightColumn: true,
     vazir: true,
+    accountLocation: true,
   };
 
   return {

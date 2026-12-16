@@ -50,6 +50,37 @@ html[data-tidy-x-farsi-right] :is(
   display: none !important;
 }
 
+:is([data-testid="User-Name"], article .x-middot-group) {
+  &:has(> [data-bft-account-pin]),
+  & :is(div, span):has(> [data-bft-account-pin]) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    min-inline-size: 0;
+  }
+}
+
+[data-bft-account-pin] {
+  display: inline-flex;
+  align-items: baseline;
+  align-self: baseline;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 20ch;
+  margin-inline-start: .4em;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+}
+
+[data-bft-account-pin] > span {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* The redesigned X sidebar uses sidebar-item without a banner landmark. */
 html[data-tidy-x-farsi-classic-sidebar] :is(
   :is(header, [role="banner"]):not(main *, [role="main"] *, article *) a,

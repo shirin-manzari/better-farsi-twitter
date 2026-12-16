@@ -39,6 +39,17 @@ html[data-tidy-x-farsi-right] [data-testid="sidebarColumn"] {
   display: none !important;
 }
 
+/* Older X uses drawer IDs, while the new dock identifies launchers by icon. */
+html[data-tidy-x-farsi-right] :is(
+  [data-testid="GrokDrawer" i],
+  [data-testid="DMDrawer" i],
+  [data-testid="chat-drawer-root"],
+  [data-testid="chat-drawer-main"],
+  [data-slot="xds-dock-window"]:has([data-icon="icon-logo-grok"], [data-icon="icon-chat"], [data-testid="chat-button"])
+) {
+  display: none !important;
+}
+
 /* The redesigned X sidebar uses sidebar-item without a banner landmark. */
 html[data-tidy-x-farsi-classic-sidebar] :is(
   :is(header, [role="banner"]):not(main *, [role="main"] *, article *) a,

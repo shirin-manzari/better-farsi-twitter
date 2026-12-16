@@ -2,7 +2,6 @@
 
 const profileNotes = (() => {
   const maxWords = 14;
-  const prefix = "profile-note:";
   const reservedRoutes = new Set([
     "home", "explore", "notifications", "messages", "search", "compose",
     "settings", "i", "jobs", "tos", "privacy", "login", "logout", "signup",
@@ -140,7 +139,7 @@ const profileNotes = (() => {
   }
 
   function createView(handle) {
-    const key = prefix + handle;
+    const key = profileNoteStorage.keyFor(handle);
     const host = document.createElement("div");
     const shadow = host.attachShadow({ mode: "closed" });
     shadow.adoptedStyleSheets = [sheet];

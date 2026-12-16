@@ -53,3 +53,66 @@ button {
   outline: 2px solid Highlight;
   outline-offset: 3px;
 }
+
+.notebook {
+  border-block-start: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.25rem;
+}
+
+.notebook h2 {
+  margin: 0 0 .75rem;
+  font-size: 1.125rem;
+}
+
+.notebook label,
+#notebook-status {
+  font-size: .875rem;
+}
+
+#notebook-search {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin-block-start: .25rem;
+  border: 1px solid color-mix(in srgb, CanvasText 24%, Canvas);
+  border-radius: .5rem;
+  padding: .45rem .65rem;
+  background: Canvas;
+  color: CanvasText;
+  font: inherit;
+}
+
+#notebook-status {
+  margin-block: .5rem;
+}
+
+#notebook-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#notebook-entries a {
+  display: block;
+  margin-block-end: .4rem;
+  border: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+  border-radius: .5rem;
+  padding: .55rem .7rem;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#notebook-entries a:hover {
+  background: color-mix(in srgb, CanvasText 6%, Canvas);
+}
+
+#notebook-entries a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+}
+
+#notebook-entries span {
+  display: block;
+  white-space: pre-wrap;
+}

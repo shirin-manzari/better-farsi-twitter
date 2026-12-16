@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="settings.css">
     <script src="storage.js" defer></script>
     <script src="settings.js" defer></script>
+    <script src="account-notebook.js" defer></script>
   </head>
   <body class="options">
     <main>
@@ -36,6 +37,14 @@
         SIM Sefid · Dim posts from accounts based in Iran
       </label>
       <p id="status" role="status"></p>
+      <section class="notebook" aria-labelledby="notebook-title">
+        <h2 id="notebook-title">Account notebook</h2>
+        <label for="notebook-search">Search by handle or note</label>
+        <input id="notebook-search" type="search" dir="auto" autocomplete="off"
+          spellcheck="false" aria-controls="notebook-entries" disabled>
+        <p id="notebook-status" role="status">Loading notes…</p>
+        <ul id="notebook-entries"></ul>
+      </section>
     </main>
   </body>
 </html>

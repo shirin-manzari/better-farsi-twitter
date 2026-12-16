@@ -1,28 +1,45 @@
 "use strict";
 
 const preferences = (() => {
-  const key = "enabled";
-  const defaultEnabled = true;
+  const defaults = {
+    enabled: true,
+    hideRightColumn: true,
+  };
 
   return {
-    setEnabled(enabled) {
-      return chrome.storage.local.set({ [key]: enabled });
+    set(key, value) {
+      return chrome.storage.local.set({ [key]: value });
     },
 
-    async observeEnabled(onChange) {
-      let receivedChange = false;
+    async observe(onChange) {
+      let current;
+      const pending = {};
+
       chrome.storage.local.onChanged.addListener((changes) => {
-        if (Object.hasOwn(changes, key)) {
-          receivedChange = true;
-          onChange(changes[key].newValue ?? defaultEnabled);
+        const updates = {};
+        for (const key of Object.keys(defaults)) {
+          if (Object.hasOwn(changes, key)) {
+            const value = changes[key].newValue;
+            updates[key] = typeof value === "boolean" ? value : defaults[key];
+          }
+        }
+        if (Object.keys(updates).length === 0) return;
+
+        if (current) {
+          current = { ...current, ...updates };
+          onChange(current);
+        } else {
+          Object.assign(pending, updates);
         }
       });
 
-      const values = await chrome.storage.local.get({ [key]: defaultEnabled });
-      // A storage event can arrive while the initial read is pending.
-      if (!receivedChange) {
-        onChange(values[key]);
+      const stored = await chrome.storage.local.get(defaults);
+      for (const key of Object.keys(defaults)) {
+        if (typeof stored[key] !== "boolean") stored[key] = defaults[key];
       }
+      // Keep any newer storage events that arrived during the initial read.
+      current = { ...stored, ...pending };
+      onChange(current);
     },
   };
 })();

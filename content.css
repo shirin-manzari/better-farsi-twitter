@@ -12,3 +12,8 @@
   font-style: normal;
   font-weight: 700;
 }
+
+/* X uses sidebarColumn for the right rail. Keep the center column's sizing. */
+html[data-tidy-x-farsi-right] [data-testid="sidebarColumn"] {
+  display: none !important;
+}

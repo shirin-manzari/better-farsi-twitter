@@ -1,10 +1,10 @@
 "use strict";
 
-function applyEnabled(enabled) {
-  // Future page styles can use this attribute as their master switch.
-  document.documentElement.toggleAttribute("data-tidy-x-farsi-enabled", enabled);
+function applySettings(settings) {
+  const root = document.documentElement;
+  root.toggleAttribute("data-tidy-x-farsi-right", settings.enabled && settings.hideRightColumn);
 }
 
-preferences.observeEnabled(applyEnabled).catch(() => {
-  applyEnabled(false);
+preferences.observe(applySettings).catch(() => {
+  applySettings({ enabled: false });
 });

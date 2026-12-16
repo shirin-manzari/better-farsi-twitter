@@ -4,6 +4,7 @@ const preferences = (() => {
   const defaults = {
     enabled: true,
     hideRightColumn: true,
+    vazir: true,
   };
 
   return {

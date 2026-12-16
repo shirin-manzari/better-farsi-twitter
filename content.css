@@ -1,9 +1,10 @@
-/* Phase 2 can opt Persian text into these faces under the master switch. */
 @font-face {
   font-family: "Tidy X Vazir";
   src: url("chrome-extension://__MSG_@@extension_id__/assets/vazir/Vazir-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }
 
 @font-face {
@@ -11,6 +12,23 @@
   src: url("chrome-extension://__MSG_@@extension_id__/assets/vazir/Vazir-Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* These X test IDs identify text surfaces. Avoid the whole app and its icons. */
+html[data-tidy-x-farsi-vazir] :is(
+  [data-testid="tweetText"],
+  [data-testid="UserDescription"],
+  [data-testid="UserName"] [dir="auto"],
+  [data-testid="messageEntry"] [dir="auto"],
+  [data-testid^="tweetTextarea_"][contenteditable="true"]
+) {
+  &,
+  & :is(span, a):not(svg *, [role="img"], [role="img"] *) {
+    font-family: "Tidy X Vazir", TwitterChirp, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  }
 }
 
 /* X uses sidebarColumn for the right rail. Keep the center column's sizing. */

@@ -8,6 +8,7 @@ function applySettings(settings) {
   const dimIran = settings.enabled && settings.simSefid;
   root.toggleAttribute("data-bft-sim-sefid", dimIran);
   accountLocation.setFeatures(settings.enabled && settings.accountLocation, dimIran);
+  profileNotes.setEnabled(settings.enabled);
 }
 
 preferences.observe(applySettings).catch(() => {

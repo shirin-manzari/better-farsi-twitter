@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Better farsi twitter.",
+  "name": "Better Farsi Twitter",
   "version": "0.2.1",
   "description": "Personalize twitter in your browser.",
   "permissions": ["storage"],

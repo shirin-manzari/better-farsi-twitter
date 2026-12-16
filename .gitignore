@@ -1,0 +1,36 @@
+# Local Markdown documentation
+*.[mM][dD]
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated output
+node_modules/
+/dist/
+npm-debug.log*
+
+# Chromium extension packages and private signing keys
+*.crx
+*.pem
+
+# Test directories and files
+test/
+tests/
+__tests__/
+*.test.*
+*.spec.*
+test_*.*
+*_test.*
+
+# Test output
+coverage/
+test-results/
+playwright-report/

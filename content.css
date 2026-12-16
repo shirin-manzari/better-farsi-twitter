@@ -1,0 +1,14 @@
+/* Phase 2 can opt Persian text into these faces under the master switch. */
+@font-face {
+  font-family: "Tidy X Vazir";
+  src: url("chrome-extension://__MSG_@@extension_id__/assets/vazir/Vazir-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Tidy X Vazir";
+  src: url("chrome-extension://__MSG_@@extension_id__/assets/vazir/Vazir-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}

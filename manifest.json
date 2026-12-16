@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Tidy X Farsi",
-  "version": "0.2.0",
-  "description": "Personalize X in your browser.",
+  "name": "Better farsi twitter.",
+  "version": "0.2.1",
+  "description": "Personalize twitter in your browser.",
   "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html"
@@ -21,7 +21,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["assets/vazir/*.woff2"],
+      "resources": ["assets/vazir/*.woff2", "assets/sidebar/twitter-bird.png"],
       "matches": ["https://x.com/*"]
     }
   ]

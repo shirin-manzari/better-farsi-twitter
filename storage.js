@@ -3,6 +3,7 @@
 const preferences = (() => {
   const defaults = {
     enabled: true,
+    classicSidebar: true,
     hideRightColumn: true,
     vazir: true,
   };

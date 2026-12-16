@@ -1,0 +1,5 @@
+Twitter bird logo. Copyright Twitter, Inc.
+Source: https://github.com/twitter/opensource-website/blob/2887311216d99cd0e38b16e564bcdbea3797eb63/static/assets/twitter-logo.svg
+Licensed under Apache License 2.0. See LICENSE.txt.
+Converted to PNG and recolored to blue for better-farsi-twitter.
+The Twitter Bird logo is a trademark of Twitter, Inc. or its affiliates.

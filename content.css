@@ -38,3 +38,43 @@ html[data-tidy-x-farsi-vazir] :is(
 html[data-tidy-x-farsi-right] [data-testid="sidebarColumn"] {
   display: none !important;
 }
+
+/* The redesigned X sidebar uses sidebar-item without a banner landmark. */
+html[data-tidy-x-farsi-classic-sidebar] :is(
+  :is(header, [role="banner"]):not(main *, [role="main"] *, article *) a,
+  a[class*="sidebar-item"]:not(article *),
+  [data-testid="AppTabBar_Calls_Link"]
+):is(
+  [data-testid="AppTabBar_Calls_Link"],
+  [href="/i/calls"],
+  [href="https://x.com/i/calls"],
+  [href="/compose/articles"],
+  [href="https://x.com/compose/articles"],
+  [href="/i/premium_sign_up"],
+  [href^="/i/premium_sign_up?"],
+  [href="/i/verified-orgs-signup"],
+  [href$="/communities"],
+  [href="/i/grok"],
+  [href="/jobs"],
+  [href^="https://ads.x.com/"],
+  [href="/i/monetization"],
+  [href="/i/jf/creators/studio"]
+) {
+  display: none !important;
+}
+
+/* Keep the native home link and its focus and hover behavior. */
+html[data-tidy-x-farsi-classic-sidebar] :is(header, [role="banner"]):not(main *, [role="main"] *, article *) a[aria-label="X"] {
+  & > :is(div, span):first-child:has(> svg),
+  &:has(> svg) {
+    background-image: url("chrome-extension://__MSG_@@extension_id__/assets/sidebar/twitter-bird.png") !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 32px auto;
+  }
+
+  & > svg,
+  & > :is(div, span):first-child > svg {
+    visibility: hidden;
+  }
+}

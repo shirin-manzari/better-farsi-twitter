@@ -12,8 +12,9 @@ const profileNotes = (() => {
     :host {
       all: initial;
       display: block;
+      direction: rtl;
       margin-block: .35rem;
-      font: .8125rem/1.45 system-ui, sans-serif;
+      font: .8125rem/1.45 Vazir, system-ui, sans-serif;
       color: CanvasText;
       color-scheme: light dark;
       --note-border: color-mix(in srgb, CanvasText 18%, Canvas);
@@ -76,10 +77,13 @@ const profileNotes = (() => {
       background-color: var(--note-fill);
       color: CanvasText;
       font: inherit;
+      direction: rtl;
+      text-align: right;
       resize: vertical;
     }
     .actions {
       display: flex;
+      direction: rtl;
       align-items: center;
       flex-wrap: wrap;
       gap: .2rem;
@@ -144,7 +148,7 @@ const profileNotes = (() => {
     const shadow = host.attachShadow({ mode: "closed" });
     shadow.adoptedStyleSheets = [sheet];
     const section = addElement(shadow, "section");
-    section.setAttribute("aria-label", "Private profile note");
+    section.setAttribute("aria-label", "یادداشت خصوصی نمایه");
     const edit = addElement(section, "button");
     edit.className = "trigger";
     edit.type = "button";
@@ -161,7 +165,7 @@ const profileNotes = (() => {
     form.id = "profile-note-editor";
     form.hidden = true;
     form.autocomplete = "off";
-    const label = addElement(form, "label", "Private note");
+    const label = addElement(form, "label", "یادداشت خصوصی");
     label.className = "sr-only";
     label.htmlFor = "profile-note";
     const input = addElement(form, "textarea");
@@ -169,19 +173,19 @@ const profileNotes = (() => {
     input.rows = 2;
     input.dir = "auto";
     input.spellcheck = false;
-    input.placeholder = "Private note";
+    input.placeholder = "یادداشت خصوصی";
     input.setAttribute("aria-describedby", "profile-note-limit");
     const actions = addElement(form, "div");
     actions.className = "actions";
-    const save = addElement(actions, "button", "Save");
+    const save = addElement(actions, "button", "ذخیره");
     save.className = "save";
     save.type = "submit";
-    const cancel = addElement(actions, "button", "Cancel");
+    const cancel = addElement(actions, "button", "لغو");
     cancel.type = "button";
-    const remove = addElement(actions, "button", "Delete");
+    const remove = addElement(actions, "button", "حذف");
     remove.className = "delete";
     remove.type = "button";
-    remove.setAttribute("aria-label", "Delete private note");
+    remove.setAttribute("aria-label", "حذف یادداشت خصوصی");
     const limit = addElement(actions, "span");
     limit.className = "count";
     limit.id = "profile-note-limit";
@@ -195,17 +199,17 @@ const profileNotes = (() => {
     function update(value) {
       revision++;
       note = typeof value === "string" ? value : "";
-      displayed.textContent = note || "Note";
+      displayed.textContent = note || "یادداشت";
       edit.toggleAttribute("data-saved", Boolean(note));
-      edit.title = note ? "Edit private note" : "Add private note";
-      edit.setAttribute("aria-label", note ? `Edit private note. ${note}` : "Add private note");
+      edit.title = note ? "ویرایش یادداشت خصوصی" : "افزودن یادداشت خصوصی";
+      edit.setAttribute("aria-label", note ? `ویرایش یادداشت خصوصی. ${note}` : "افزودن یادداشت خصوصی");
       edit.disabled = false;
       remove.hidden = !note;
     }
 
     function updateLimit() {
       const count = wordCount(input.value);
-      limit.textContent = `${count}/${maxWords} words`;
+      limit.textContent = `${count}/${maxWords} واژه`;
       input.setAttribute("aria-invalid", String(count > maxWords));
       save.disabled = saving || count === 0 || count > maxWords;
     }
@@ -249,9 +253,9 @@ const profileNotes = (() => {
         if (!host.isConnected || profileHandle() !== handle) return;
         update(value);
         closeEditor();
-        showStatus(value ? "Note saved." : "Note deleted.");
+        showStatus(value ? "یادداشت ذخیره شد." : "یادداشت حذف شد.");
       } catch {
-        showStatus("Could not save the change. Try again.", true);
+        showStatus("ذخیرهٔ تغییر انجام نشد. دوباره تلاش کنید.", true);
       } finally {
         saving = false;
         input.disabled = cancel.disabled = remove.disabled = false;
@@ -274,7 +278,7 @@ const profileNotes = (() => {
     chrome.storage.local.get(key).then((values) => {
       if (revision === initialRevision) update(values[key]);
     }).catch(() => {
-      if (revision === initialRevision) showStatus("Could not load the note. Refresh to try again.", true);
+      if (revision === initialRevision) showStatus("بارگذاری یادداشت انجام نشد. صفحه را تازه‌سازی کنید.", true);
     });
     return { handle, host, key, update };
   }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Better Farsi Twitter settings</title>
-    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="settings.css" />
     <script src="storage.js" defer></script>
     <script src="settings.js" defer></script>
     <script src="account-notebook.js" defer></script>
@@ -12,54 +12,121 @@
   <body class="options">
     <main>
       <header class="menu-header">
-        <h1>Better Farsi Twitter</h1>
+        <h1 dir="ltr">Better Farsi Twitter</h1>
         <label class="master">
-          <span class="sr-only">Enable Better Farsi Twitter</span>
-          <input class="switch" data-preference="enabled" type="checkbox" role="switch" disabled>
+          <span class="sr-only">فعال‌سازی افزونه</span>
+          <input
+            class="switch"
+            data-preference="enabled"
+            type="checkbox"
+            role="switch"
+            disabled
+          />
         </label>
       </header>
       <div class="menu-panels">
         <section class="panel" aria-labelledby="appearance-title">
-          <h2 id="appearance-title">Appearance</h2>
+          <h2 id="appearance-title">ظاهر</h2>
           <label class="setting">
-            Classic left sidebar
-            <input class="switch" data-preference="classicSidebar" type="checkbox" role="switch" disabled>
+            نوار کناری کلاسیک
+            <input
+              class="switch"
+              data-preference="classicSidebar"
+              type="checkbox"
+              role="switch"
+              disabled
+            />
           </label>
           <label class="setting">
-            Hide right column &amp; buttons
-            <input class="switch" data-preference="hideRightColumn" type="checkbox" role="switch" disabled>
+            پنهان‌کردن ستون سمت راست و دکمه‌ها
+            <input
+              class="switch"
+              data-preference="hideRightColumn"
+              type="checkbox"
+              role="switch"
+              disabled
+            />
           </label>
           <label class="setting">
-            Vazir font
-            <input class="switch" data-preference="vazir" type="checkbox" role="switch" disabled>
+            فونت وزیر
+            <input
+              class="switch"
+              data-preference="vazir"
+              type="checkbox"
+              role="switch"
+              disabled
+            />
           </label>
         </section>
         <section class="panel" aria-labelledby="timeline-title">
-          <h2 id="timeline-title">Timeline</h2>
+          <h2 id="timeline-title">تایم‌لاین</h2>
           <label class="setting">
-            Hide promoted posts
-            <input class="switch" data-preference="hidePromotedPosts" type="checkbox" role="switch" disabled>
+            پنهان‌کردن پست‌های تبلیغاتی
+            <input
+              class="switch"
+              data-preference="hidePromotedPosts"
+              type="checkbox"
+              role="switch"
+              disabled
+            />
           </label>
           <label class="setting">
-            Show account locations
-            <input class="switch" data-preference="accountLocation" type="checkbox" role="switch" disabled>
+            نمایش موقعیت مکانی حساب‌ها
+            <input
+              class="switch"
+              data-preference="accountLocation"
+              type="checkbox"
+              role="switch"
+              disabled
+            />
           </label>
           <label class="setting">
-            <span><span id="sim-sefid-label">SIM Sefid</span><small id="sim-sefid-description">Dim posts from accounts based in Iran</small></span>
-            <input class="switch" data-preference="simSefid" type="checkbox" role="switch"
-              aria-labelledby="sim-sefid-label" aria-describedby="sim-sefid-description" disabled>
+            <span
+              ><span id="sim-sefid-label">سیمکارت سفید</span
+              ><small id="sim-sefid-description"
+                >کم‌رنگ‌کردن پست‌های حساب‌های مستقر در ایران</small
+              ></span
+            >
+            <input
+              class="switch"
+              data-preference="simSefid"
+              type="checkbox"
+              role="switch"
+              aria-labelledby="sim-sefid-label"
+              aria-describedby="sim-sefid-description"
+              disabled
+            />
           </label>
         </section>
       </div>
       <p id="status" role="status"></p>
       <section class="panel notebook" aria-labelledby="notebook-title">
-        <h2 id="notebook-title">Account notebook</h2>
-        <label for="notebook-search" class="sr-only">Search by handle or note</label>
-        <input id="notebook-search" type="search" dir="auto" autocomplete="off" placeholder="Search by handle or note"
-          spellcheck="false" aria-controls="notebook-entries" disabled>
-        <p id="notebook-status" role="status">Loading notes…</p>
+        <h2 id="notebook-title">دفترچه یادداشت</h2>
+        <label for="notebook-search" class="sr-only"
+          >جست‌وجو بر اساس شناسه یا یادداشت</label
+        >
+        <input
+          id="notebook-search"
+          type="search"
+          dir="auto"
+          autocomplete="off"
+          placeholder="جست‌وجو بر اساس شناسه یا یادداشت"
+          spellcheck="false"
+          aria-controls="notebook-entries"
+          disabled
+        />
+        <p id="notebook-status" role="status">در حال بارگذاری یادداشت‌ها…</p>
         <ul id="notebook-entries"></ul>
       </section>
+      <footer class="options-footer">
+        <a
+          href="https://github.com/shirin-manzari/better-farsi-twitter"
+          target="_blank"
+          rel="noopener noreferrer"
+          >گیت‌هاب پروژه</a
+        >
+        <span aria-hidden="true">·</span>
+      </footer>
     </main>
   </body>
 </html>

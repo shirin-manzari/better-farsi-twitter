@@ -6,7 +6,9 @@ const notebookEntries = document.querySelector("#notebook-entries");
 let notebookNotes = [];
 
 function normalizeSearch(text) {
-  return text.normalize("NFKC").toLowerCase()
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
     .replace(/[يى]/g, "ی")
     .replace(/ك/g, "ک")
     .replace(/\u200c/g, "");
@@ -15,7 +17,9 @@ function normalizeSearch(text) {
 function renderNotebook() {
   const query = normalizeSearch(notebookSearch.value).trim();
   const terms = query.split(/\s+/).filter(Boolean);
-  const matches = notebookNotes.filter(({ searchable }) => terms.every((term) => searchable.includes(term)));
+  const matches = notebookNotes.filter(({ searchable }) =>
+    terms.every((term) => searchable.includes(term)),
+  );
   const list = document.createDocumentFragment();
   for (const { handle, note } of matches) {
     const item = document.createElement("li");
@@ -36,22 +40,30 @@ function renderNotebook() {
   notebookEntries.replaceChildren(list);
 
   if (!notebookNotes.length) {
-    notebookStatus.textContent = "Add a private note on an X profile to see it here.";
+    notebookStatus.textContent =
+      "برای نمایش یادداشت، در نمایه یک حساب توییتر یادداشت خصوصی اضافه کنید.";
   } else if (!matches.length) {
-    notebookStatus.textContent = "No matching accounts.";
+    notebookStatus.textContent = "حسابی پیدا نشد.";
   } else {
     const count = matches.length;
-    notebookStatus.textContent = `${count} ${count === 1 ? "account" : "accounts"}`;
+    notebookStatus.textContent = `${count} حساب`;
   }
   notebookSearch.disabled = !notebookNotes.length;
 }
 
 notebookSearch.addEventListener("input", renderNotebook);
-profileNoteStorage.observe((notes) => {
-  notebookNotes = [...notes.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([handle, note]) => ({ handle, note, searchable: normalizeSearch(`@${handle} ${note}`) }));
-  renderNotebook();
-}).catch(() => {
-  notebookStatus.textContent = "Could not load notes. Refresh settings to try again.";
-});
+profileNoteStorage
+  .observe((notes) => {
+    notebookNotes = [...notes.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([handle, note]) => ({
+        handle,
+        note,
+        searchable: normalizeSearch(`@${handle} ${note}`),
+      }));
+    renderNotebook();
+  })
+  .catch(() => {
+    notebookStatus.textContent =
+      "بارگذاری یادداشت‌ها انجام نشد. صفحهٔ تنظیمات را تازه‌سازی کنید.";
+  });

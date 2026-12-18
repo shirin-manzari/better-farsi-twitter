@@ -2,7 +2,7 @@
 
 My Chrome extension for a cleaner Twitter (X) experience.
 
-![Better Farsi Twitter popup and settings](docs/extension-preview.png)
+![Classic Twitter sidebar, Persian extension popup, account notebook, an anonymized post dimmed by SIM Sefid with an Iran location badge, private note editor, and location badge](docs/extension-preview.png)
 
 ## Features
 

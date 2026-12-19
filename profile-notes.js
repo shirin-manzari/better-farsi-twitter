@@ -83,7 +83,6 @@ const profileNotes = (() => {
     }
     .actions {
       display: flex;
-      direction: rtl;
       align-items: center;
       flex-wrap: wrap;
       gap: .2rem;
@@ -152,7 +151,6 @@ const profileNotes = (() => {
     const edit = addElement(section, "button");
     edit.className = "trigger";
     edit.type = "button";
-    edit.disabled = true;
     edit.setAttribute("aria-expanded", "false");
     edit.setAttribute("aria-controls", "profile-note-editor");
     const icon = addElement(edit, "span", "✍️");
@@ -218,7 +216,6 @@ const profileNotes = (() => {
       form.hidden = true;
       edit.hidden = false;
       edit.setAttribute("aria-expanded", "false");
-      update(note);
       edit.focus();
     }
 
@@ -298,6 +295,10 @@ const profileNotes = (() => {
     header.after(view.host);
   }
 
+  chrome.storage.local.onChanged.addListener((changes) => {
+    if (view && Object.hasOwn(changes, view.key)) view.update(changes[view.key].newValue);
+  });
+
   return {
     setEnabled(value) {
       const next = Boolean(value);
@@ -314,10 +315,5 @@ const profileNotes = (() => {
         view = undefined;
       }
     },
-    updateFromStorage(changes) {
-      if (view && Object.hasOwn(changes, view.key)) view.update(changes[view.key].newValue);
-    },
   };
 })();
-
-chrome.storage.local.onChanged.addListener(profileNotes.updateFromStorage);

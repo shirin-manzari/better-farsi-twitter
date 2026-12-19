@@ -3,6 +3,7 @@
 const accountLocation = (() => {
   const authorSelector = '[data-testid="User-Name"], article .x-middot-group';
   const landmarkSelector = 'main, [role="main"]';
+  const statusPath = /^\/([a-z0-9_]{1,15})\/status\/\d+\/?$/i;
   const cachePrefix = "account-location:";
   const cacheLifetime = 24 * 60 * 60 * 1000;
   const pins = new Map();
@@ -21,10 +22,6 @@ const accountLocation = (() => {
   let currentLookup;
   let nextLookupAt = 0;
 
-  function cleanText(node) {
-    return node.textContent.replace(/\s+/g, " ").trim();
-  }
-
   function readAuthor(row) {
     const post = row.closest('article, [role="article"][data-testid="tweet"]');
     if (!post || post.parentElement?.closest('article, [role="article"]')) return null;
@@ -36,14 +33,14 @@ const accountLocation = (() => {
       (link) => link.origin === location.origin && !link.hasAttribute("data-bft-account-pin")
     );
     const timeLink = links.find((link) =>
-      link.getAttribute("aria-hidden") !== "true" && /^\/[a-z0-9_]{1,15}\/status\/\d+\/?$/i.test(link.pathname)
+      link.getAttribute("aria-hidden") !== "true" && statusPath.test(link.pathname)
     );
-    const timeHandle = /^\/([a-z0-9_]{1,15})\/status\/\d+\/?$/i.exec(timeLink?.pathname ?? "")?.[1].toLowerCase();
+    const timeHandle = statusPath.exec(timeLink?.pathname ?? "")?.[1].toLowerCase();
     if (pathHandle && timeHandle && pathHandle !== timeHandle) return null;
 
     const handle = pathHandle ?? timeHandle;
     const handleText = [...row.querySelectorAll("span, bdi")].find((node) => {
-      const text = cleanText(node).toLowerCase();
+      const text = node.textContent.trim().toLowerCase();
       return /^@[a-z0-9_]{1,15}$/.test(text) && (!handle || text === `@${handle}`);
     });
     const confirmedHandle = handle ?? handleText?.textContent.trim().slice(1).toLowerCase();
@@ -92,7 +89,7 @@ const accountLocation = (() => {
   function renderRow(row) {
     const previous = pins.get(row);
     const target = root?.contains(row) && row.matches(authorSelector) ? readAuthor(row) : null;
-    if (!target?.anchor) {
+    if (!target) {
       previous?.pin?.remove();
       row.removeAttribute("data-bft-sim-sefid-author");
       pins.delete(row);

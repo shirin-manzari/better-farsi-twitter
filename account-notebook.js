@@ -45,8 +45,7 @@ function renderNotebook() {
   } else if (!matches.length) {
     notebookStatus.textContent = "حسابی پیدا نشد.";
   } else {
-    const count = matches.length;
-    notebookStatus.textContent = `${count} حساب`;
+    notebookStatus.textContent = `${matches.length} حساب`;
   }
   notebookSearch.disabled = !notebookNotes.length;
 }

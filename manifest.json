@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Better Farsi Twitter",
-  "version": "0.2.1",
+  "version": "1",
   "description": "Personalize twitter in your browser.",
   "permissions": ["storage"],
   "icons": {

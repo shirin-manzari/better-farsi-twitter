@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  font: 100%/1.45 system-ui, sans-serif;
+  font: 100%/1.45 Vazir, system-ui, sans-serif;
   --page: light-dark(#f5f7fa, #13161b);
   --panel: light-dark(#fff, #1c2129);
   --text: light-dark(#18202b, #edf1f6);
@@ -21,11 +21,6 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text);
-}
-
-.options,
-.popup {
-  font-family: Vazir, system-ui, sans-serif;
 }
 
 @font-face {
@@ -223,13 +218,10 @@ h1 {
 }
 
 .options-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: .4rem;
   margin-block-start: .75rem;
   color: var(--muted);
   font-size: .75rem;
+  text-align: center;
 }
 
 .options-footer a {
